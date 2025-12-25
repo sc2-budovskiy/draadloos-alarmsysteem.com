@@ -330,7 +330,7 @@ $plattegronds = get_posts($args);
 
 
                                 </div>
-                                <?php/*<div class="item-wrapper item-wrapper-another">
+                                <?php /*<div class="item-wrapper item-wrapper-another">
                                     <div class="item item-another" data-target="all">
                                         <div class="inside">
                                             <h2>Meer producten toevoegen</h2>
