@@ -1,0 +1,302 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AJAX Systems\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2019-02-04 15:14+0000\n"
+"PO-Revision-Date: 2019-05-12 13:51+0000\n"
+"Last-Translator: admin <ivanpilguk@gmail.com>\n"
+"Language-Team: \n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.2.2; wp-5.0.3"
+
+#. Name of the template
+msgid "Order Page (Pattern4)"
+msgstr ""
+
+#: header.php:91 footer.php:45
+msgid "Contact details"
+msgstr ""
+
+#: header.php:93
+msgid "Maatschappelijke zetel:"
+msgstr ""
+
+#. Name of the template
+msgid "Checkout Page"
+msgstr ""
+
+#: page-checkout.php:19
+msgid "Reorder"
+msgstr ""
+
+#: page-checkout.php:53
+msgid "To order"
+msgstr ""
+
+#: index.php:13 page-main.php:373 woocommerce/archive-product.php:127
+#: woocommerce/content-single-product.php:343
+msgid "YOU WANT TO ASK QUESTIONS?"
+msgstr ""
+
+#: index.php:14 page-main.php:374 woocommerce/archive-product.php:128
+#: woocommerce/content-single-product.php:344
+msgid "We will contact you as soon as possible."
+msgstr ""
+
+#: 404.php:5
+msgid "Not Found"
+msgstr ""
+
+#: 404.php:6
+msgid "It looks like nothing was found at this location."
+msgstr ""
+
+#: footer.php:13
+msgid "Copyright information text."
+msgstr ""
+
+#: footer.php:14
+msgid "All rights reserved."
+msgstr ""
+
+#: footer.php:23 footer.php:66
+msgid "Link"
+msgstr ""
+
+#: footer.php:34 footer.php:77
+msgid "To subscribe, enter your e-mail"
+msgstr ""
+
+#: footer.php:36 footer.php:79
+msgid "Subscribe"
+msgstr ""
+
+#. Name of the template
+msgid "Home Page (Pattern1)"
+msgstr ""
+
+#: page-main.php:28
+msgid "Watch video"
+msgstr ""
+
+#: page-main.php:78 woocommerce/content-single-product.php:109
+msgid "Black"
+msgstr ""
+
+#: page-main.php:78 woocommerce/content-single-product.php:111
+msgid "White"
+msgstr ""
+
+#: page-main.php:157 page-main.php:185
+msgid "JEWELLERY TECHNOLOGY"
+msgstr ""
+
+#: page-main.php:211
+msgid "STYLISH DESIGN"
+msgstr ""
+
+#: page-main.php:276
+msgid "AJAX APP"
+msgstr ""
+
+#: page-main.php:287
+msgid ""
+"The Ajax app is available for iOS and Android, as well as for Mac and PC."
+msgstr ""
+
+#: page-main.php:306
+msgid "AJAX COMPONENTS"
+msgstr ""
+
+#: page-main.php:307
+msgid ""
+"All AJAX components have a stylish and timeless design and are available in "
+"black or white"
+msgstr ""
+
+#: page-main.php:334
+msgid "Go to Catalog"
+msgstr ""
+
+#: page-main.php:343
+msgid "INTERNATIONAL DISTINCTIONS 2017"
+msgstr ""
+
+#: page-main.php:344
+msgid "Success is a journey, not a destination."
+msgstr ""
+
+#. Name of the template
+msgid "Catalog Page (Pattern2)"
+msgstr ""
+
+#. Name of the template
+msgid "Product Page (Pattern3)"
+msgstr ""
+
+#: woocommerce/content-single-product.php:113
+#: woocommerce/checkout/form-checkout.php:153
+msgid "Article:"
+msgstr ""
+
+#: woocommerce/content-single-product.php:119
+msgid "Download manual"
+msgstr ""
+
+#: woocommerce/content-single-product.php:147
+msgid "Add to cart"
+msgstr ""
+
+#: woocommerce/content-single-product.php:175
+msgid "Description"
+msgstr ""
+
+#: woocommerce/content-single-product.php:191
+msgid "Read more"
+msgstr ""
+
+#: woocommerce/content-single-product.php:194
+msgid "Roll up"
+msgstr ""
+
+#: woocommerce/content-single-product.php:234
+msgid "Tech specs"
+msgstr ""
+
+#: woocommerce/content-single-product.php:256
+msgid "Components"
+msgstr ""
+
+#: woocommerce/content-single-product.php:274
+msgid "Manual"
+msgstr ""
+
+#: woocommerce/content-single-product.php:300
+msgid "Other products"
+msgstr ""
+
+#: woocommerce/content-product.php:64 woocommerce/content-product.php:103
+msgid "More"
+msgstr ""
+
+#: woocommerce/cart/mini-cart.php:115
+msgid "Shop cart"
+msgstr ""
+
+#: woocommerce/checkout/form-shipping.php:41
+msgid "My billing and delivery address are the same."
+msgstr ""
+
+#: woocommerce/checkout/form-shipping.php:61
+#: woocommerce/checkout/form-billing.php:47
+msgid "First name"
+msgstr ""
+
+#: woocommerce/checkout/form-shipping.php:64
+#: woocommerce/checkout/form-billing.php:50
+msgid "Second name"
+msgstr ""
+
+#: woocommerce/checkout/form-shipping.php:67
+#: woocommerce/checkout/form-billing.php:53
+msgid "Company"
+msgstr ""
+
+#: woocommerce/checkout/form-shipping.php:70
+#: woocommerce/checkout/form-billing.php:56
+msgid "Postcode"
+msgstr ""
+
+#: woocommerce/checkout/form-shipping.php:71
+#: woocommerce/checkout/form-billing.php:57
+msgid "Huisnr"
+msgstr ""
+
+#: woocommerce/checkout/form-shipping.php:74
+#: woocommerce/checkout/form-shipping.php:75
+#: woocommerce/checkout/form-billing.php:60
+#: woocommerce/checkout/form-billing.php:61
+msgid "Straatnaam"
+msgstr ""
+
+#: woocommerce/checkout/form-shipping.php:78
+#: woocommerce/checkout/form-billing.php:64
+msgid "Plaats"
+msgstr ""
+
+#: woocommerce/checkout/form-shipping.php:81
+#: woocommerce/checkout/form-billing.php:67
+msgid "E-mail"
+msgstr ""
+
+#: woocommerce/checkout/form-shipping.php:84
+#: woocommerce/checkout/form-billing.php:70
+msgid "Phone number"
+msgstr ""
+
+#: woocommerce/checkout/form-shipping.php:88
+#: woocommerce/checkout/form-billing.php:74
+msgid "Select country"
+msgstr ""
+
+#: woocommerce/checkout/form-checkout.php:77
+msgid "Continue shopping"
+msgstr ""
+
+#: woocommerce/checkout/form-checkout.php:79
+msgid "Shopping cart"
+msgstr ""
+
+#: woocommerce/checkout/form-checkout.php:85
+msgid "Photo"
+msgstr ""
+
+#: woocommerce/checkout/form-checkout.php:87
+msgid "Сharacteristics"
+msgstr ""
+
+#: woocommerce/checkout/form-checkout.php:221
+msgid "To pay"
+msgstr ""
+
+#: woocommerce/checkout/review-order.php:28
+msgid "Shipping method"
+msgstr ""
+
+#: woocommerce/checkout/review-order.php:40
+msgid "Payment method"
+msgstr ""
+
+#: woocommerce/checkout/review-order.php:65
+msgid "Subtotal"
+msgstr ""
+
+#: woocommerce/checkout/review-order.php:103
+#: woocommerce/checkout/review-order.php:106
+msgid "Total"
+msgstr ""
+
+#: woocommerce/checkout/review-order.php:115
+msgid "Place for comments"
+msgstr ""
+
+#: woocommerce/checkout/review-order.php:134
+msgid "Confirm order"
+msgstr ""
+
+#: woocommerce/checkout/review-order.php:163
+msgid "Clear cart"
+msgstr ""
+
+#. Name of the theme
+msgid "AJAX Systems"
+msgstr ""
+
+#. Author of the theme
+msgid "Anoniem"
+msgstr ""

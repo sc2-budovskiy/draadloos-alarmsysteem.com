@@ -1,0 +1,18 @@
+@media (max-width: 575.98px) {
+
+/* ------- start ------- */
+
+.top-bar .phone {
+font-size: 1em;
+}
+
+.main-menu {
+width: 50%;
+}
+
+.main-menu .menu-wrapper > li > .sub-menu {
+width: 100%;
+}
+
+/* ------- end ------- */
+}
