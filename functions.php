@@ -565,7 +565,7 @@ add_action( 'save_post', 'set_price_for_feed' );
 
 function action_woocommerce_load_shipping_methods() {
     if(!is_admin()) {
-	    if ( ! session_id() ) {
+	    if ( ! session_id() && ! headers_sent() ) {
 		    session_start();
 	    }
 	    if(WC()->session ?? null) {
