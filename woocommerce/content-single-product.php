@@ -91,7 +91,7 @@ foreach($addons as $ind => $addon)
             <div class="row productWrapper">
 				<?php
 				$prevPost = get_adjacent_post(true, '', true, 'product_cat');
-				if(@$prevPost->ID)
+				if($prevPost->ID ?? null)
 				{
 					$pvTerms = get_the_terms( $prevPost->ID, "product_visibility" );
 					if(!empty($pvTerms)) {
@@ -119,9 +119,9 @@ foreach($addons as $ind => $addon)
 						$prevPost->ID = $obj->get_id();
 					}
 				}
-				if($prevPost && @$prevPost->ID) {
+				if($prevPost && ($prevPost->ID ?? null)) {
 					$prevSlides = carbon_get_post_meta($prevPost->ID, 'slider_white', 'complex');
-					$imagePrev = @$prevSlides[0]["img"];
+					$imagePrev = $prevSlides[0]["img"] ?? '';
 					?>
 					<div class="product-arrow-wrapper product-prev-wrapper">
 						<a class="product-prev product-arrow" href="<?= get_post_permalink($prevPost->ID); ?>" aria-label="Previous"></a>
@@ -132,7 +132,7 @@ foreach($addons as $ind => $addon)
 					<?php
 				}
 				$nextPost = get_adjacent_post(true, '', false, 'product_cat');
-				if(@$nextPost->ID)
+				if($nextPost->ID ?? null)
 				{
 					$pvTerms = get_the_terms( $nextPost->ID, "product_visibility" );
 					if(!empty($pvTerms)){
@@ -160,9 +160,9 @@ foreach($addons as $ind => $addon)
 						$nextPost->ID = $obj->get_id();
 					}
 				}
-				if($nextPost && @$nextPost->ID) {
+				if($nextPost && ($nextPost->ID ?? null)) {
 					$nextSlides = carbon_get_post_meta($nextPost->ID, 'slider_black', 'complex');
-					$imageNext = @$nextSlides[0]["img"];
+					$imageNext = $nextSlides[0]["img"] ?? '';
 					?>
 					<div class="product-arrow-wrapper product-next-wrapper">
 						<a class="product-next product-arrow" href="<?= get_post_permalink($nextPost->ID); ?>" aria-label="Next"></a>
@@ -180,7 +180,7 @@ foreach($addons as $ind => $addon)
                     if(!empty($bSlides)) { ?>
                         <div class="productSlider1 black show">
                             <?php foreach($bSlides as $item) {
-								if(@$item["img"]){
+								if($item["img"] ?? null){
 								?>
 									<div class="demo" data-image="<?php echo $item["img"]; ?>" data-image-zoom="<?php echo $item["img"]; ?>" data-size="100"></div>
 								<?php
@@ -193,7 +193,7 @@ foreach($addons as $ind => $addon)
                     if(!empty($wSlides)) { ?>
                         <div class="productSlider1 white <?= (empty($bSlides)) ? 'show' : '' ; ?>">
                             <?php foreach($wSlides as $item) {
-								if(@$item["img"]){
+								if($item["img"] ?? null){
 								?>
 									<div class="demo" data-image="<?php echo $item["img"]; ?>" data-image-zoom="<?php echo $item["img"]; ?>" data-size="100"></div>
 								<?php
@@ -207,10 +207,10 @@ foreach($addons as $ind => $addon)
 
                     <?php if(!empty($bSlides) && !empty($wSlides)) { ?>
                         <span class="colorSelect">
-                            <label class="sel-black" for="changeColor" data-val="<?php echo sanitize_title(@$colorAddon["options"][0]["label"]) . (@$colorAddon["display"]=="select"?'-1':""); ?>"><?php echo _e(($colorAddon["options"][0]["label"] == "Wit" ? "White" : "Black"), "ajaxsystems"); ?></label>
-                            <?php if(@$colorAddon["options"][1]){ ?>
-                                <input name="changeColor" value="1" class="checkbox change-product-color" aria-invalid="false" id="changeColor" type="checkbox" data-name="addon-<?php echo sanitize_title(@$colorAddon["field_name"]); ?>" />
-                                <label class="sel-white" for="changeColor" data-val="<?php echo sanitize_title(@$colorAddon["options"][1]["label"]) . (@$colorAddon["display"]=="select"?'-2':""); ?>"><?php echo _e(($colorAddon["options"][1]["label"] == "Zwart" ? "Black" : "White"), "ajaxsystems"); ?></label>
+                            <label class="sel-black" for="changeColor" data-val="<?php echo sanitize_title($colorAddon["options"][0]["label"] ?? '') . (($colorAddon["display"] ?? '')=="select"?'-1':""); ?>"><?php echo _e((($colorAddon["options"][0]["label"] ?? '') == "Wit" ? "White" : "Black"), "ajaxsystems"); ?></label>
+                            <?php if($colorAddon["options"][1] ?? null){ ?>
+                                <input name="changeColor" value="1" class="checkbox change-product-color" aria-invalid="false" id="changeColor" type="checkbox" data-name="addon-<?php echo sanitize_title($colorAddon["field_name"] ?? ''); ?>" />
+                                <label class="sel-white" for="changeColor" data-val="<?php echo sanitize_title($colorAddon["options"][1]["label"] ?? '') . (($colorAddon["display"] ?? '')=="select"?'-2':""); ?>"><?php echo _e((($colorAddon["options"][1]["label"] ?? '') == "Zwart" ? "Black" : "White"), "ajaxsystems"); ?></label>
                             <?php } ?>
                         </span>
                     <?php } ?>
@@ -463,7 +463,7 @@ if($loop->have_posts()) {
                                         $slides = carbon_get_post_meta(get_the_ID(), 'slider_black', 'complex');
                                     }
 								}
-								$image = @$slides[0]["img"];
+								$image = $slides[0]["img"] ?? '';
 								?>
 								<div class="imgWrapper">
 									<img src="<?=$image?>" alt="<?php echo get_the_title(); ?>" />

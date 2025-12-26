@@ -72,8 +72,8 @@ $calculator_text          = '';
 						<span class="date-later">Kies een later moment</span>
 						<br/>
 						<input class="cf_datepicker" type="text" name="custom_deliverydate" value="" />
-						<input id="custom_deliverydate" type="hidden" value="<?php echo @WC()->session->get( 'custom_deliverydate' ); ?>" />
-						<input type="hidden" name="user_deliverydate" value="<?php echo @WC()->session->get( 'user_deliverydate' ); ?>" />
+						<input id="custom_deliverydate" type="hidden" value="<?php echo WC()->session->get( 'custom_deliverydate' ) ?? ''; ?>" />
+						<input type="hidden" name="user_deliverydate" value="<?php echo WC()->session->get( 'user_deliverydate' ) ?? ''; ?>" />
 					</span>
 				</div>
 				<?php

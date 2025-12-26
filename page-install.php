@@ -49,7 +49,7 @@ Template Name: Installation Page (Pattern5)
                             <?php the_content() ?>
 							<?php
 							$products = carbon_get_post_meta( get_the_ID(), "product" );
-							$product = @$products[0];
+							$product = $products[0] ?? null;
 							?>
 							<?php if($product){ ?>
 							<div class="text-center" style="margin-top:25px;">

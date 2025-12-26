@@ -159,7 +159,7 @@ $plattegronds = get_posts($args);
                                                                 <?php $wSlides = carbon_get_post_meta($product->get_id(), 'slider_white', 'complex'); ?>
                                                                 <?php if (!empty($bSlides)) : ?>
                                                                     <?php foreach ($bSlides as $key_slide => $item) :
-                                                                        if (@$item["img"] && $key_slide === key($bSlides)) : ?>
+                                                                        if (($item["img"] ?? null) && $key_slide === key($bSlides)) : ?>
                                                                             <div class="img-wrapper black show"
                                                                                  style="background-image: url('<?= $item["img"] ?>')"></div>
                                                                         <?php endif;
@@ -167,7 +167,7 @@ $plattegronds = get_posts($args);
                                                                 <?php endif; ?>
                                                                 <?php if (!empty($wSlides)) : ?>
                                                                     <?php foreach ($wSlides as $key_slide => $item) :
-                                                                        if (@$item["img"] && $key_slide === key($wSlides)) : ?>
+                                                                        if (($item["img"] ?? null) && $key_slide === key($wSlides)) : ?>
                                                                             <div class="img-wrapper white"
                                                                                  style="background-image: url('<?= $item["img"] ?>')"></div>
                                                                         <?php endif;
@@ -184,18 +184,18 @@ $plattegronds = get_posts($args);
                                                                         <span class="colorSelect">
                                                                           <label class="sel-black"
                                                                                  for="changeColor-<?= $product->get_slug(); ?>-<?= $plattegrond->post_name ?>"
-                                                                                 data-val="<?php echo sanitize_title(@$colorAddon["options"][0]["label"]) . (@$colorAddon["display"] == "select" ? '-1' : ""); ?>"><?php echo _e(($colorAddon["options"][0]["label"] == "Wit" ? "White" : "Black"), "ajaxsystems"); ?></label>
-                                                                        <?php if (@$colorAddon["options"][1]) { ?>
+                                                                                 data-val="<?php echo sanitize_title($colorAddon["options"][0]["label"] ?? '') . (($colorAddon["display"] ?? '') == "select" ? '-1' : ""); ?>"><?php echo _e((($colorAddon["options"][0]["label"] ?? '') == "Wit" ? "White" : "Black"), "ajaxsystems"); ?></label>
+                                                                        <?php if ($colorAddon["options"][1] ?? null) { ?>
                                                                             <input name="changeColor-<?= $product->get_slug(); ?>-<?= $plattegrond->post_name ?>"
                                                                                    value="1"
                                                                                    class="checkbox wizard-product-color"
                                                                                    aria-invalid="false"
                                                                                    id="changeColor-<?= $product->get_slug(); ?>-<?= $plattegrond->post_name ?>"
                                                                                    type="checkbox"
-                                                                                   data-name="addon-<?php echo sanitize_title(@$colorAddon["field_name"]); ?>"/>
+                                                                                   data-name="addon-<?php echo sanitize_title($colorAddon["field_name"] ?? ''); ?>"/>
                                                                             <label class="sel-white"
                                                                                    for="changeColor-<?= $product->get_slug(); ?>-<?= $plattegrond->post_name ?>"
-                                                                                   data-val="<?php echo sanitize_title(@$colorAddon["options"][1]["label"]) . (@$colorAddon["display"] == "select" ? '-2' : ""); ?>"><?php echo _e(($colorAddon["options"][1]["label"] == "Zwart" ? "Black" : "White"), "ajaxsystems"); ?></label>
+                                                                                   data-val="<?php echo sanitize_title($colorAddon["options"][1]["label"] ?? '') . (($colorAddon["display"] ?? '') == "select" ? '-2' : ""); ?>"><?php echo _e((($colorAddon["options"][1]["label"] ?? '') == "Zwart" ? "Black" : "White"), "ajaxsystems"); ?></label>
                                                                         <?php } ?>
                                                                     </span>
                                                                         <?php
@@ -254,7 +254,7 @@ $plattegronds = get_posts($args);
                                                             <?php $wSlides = carbon_get_post_meta($product->get_id(), 'slider_white', 'complex'); ?>
                                                             <?php if (!empty($bSlides)) : ?>
                                                                 <?php foreach ($bSlides as $key_slide => $item) :
-                                                                    if (@$item["img"] && $key_slide === key($bSlides)) : ?>
+                                                                    if (($item["img"] ?? null) && $key_slide === key($bSlides)) : ?>
                                                                         <div class="img-wrapper black show"
                                                                              style="background-image: url('<?= $item["img"] ?>')"></div>
                                                                     <?php endif;
@@ -262,7 +262,7 @@ $plattegronds = get_posts($args);
                                                             <?php endif; ?>
                                                             <?php if (!empty($wSlides)) : ?>
                                                                 <?php foreach ($wSlides as $key_slide => $item) :
-                                                                    if (@$item["img"] && $key_slide === key($wSlides)) : ?>
+                                                                    if (($item["img"] ?? null) && $key_slide === key($wSlides)) : ?>
                                                                         <div class="img-wrapper white"
                                                                              style="background-image: url('<?= $item["img"] ?>')"></div>
                                                                     <?php endif;
@@ -279,18 +279,18 @@ $plattegronds = get_posts($args);
                                                                     <span class="colorSelect">
                                                                           <label class="sel-black"
                                                                                  for="changeColor-<?= $product->get_slug(); ?>-all"
-                                                                                 data-val="<?php echo sanitize_title(@$colorAddon["options"][0]["label"]) . (@$colorAddon["display"] == "select" ? '-1' : ""); ?>"><?php echo _e(($colorAddon["options"][0]["label"] == "Wit" ? "White" : "Black"), "ajaxsystems"); ?></label>
-                                                                        <?php if (@$colorAddon["options"][1]) { ?>
+                                                                                 data-val="<?php echo sanitize_title($colorAddon["options"][0]["label"] ?? '') . (($colorAddon["display"] ?? '') == "select" ? '-1' : ""); ?>"><?php echo _e((($colorAddon["options"][0]["label"] ?? '') == "Wit" ? "White" : "Black"), "ajaxsystems"); ?></label>
+                                                                        <?php if ($colorAddon["options"][1] ?? null) { ?>
                                                                             <input name="changeColor-<?= $product->get_slug(); ?>-all"
                                                                                    value="1"
                                                                                    class="checkbox wizard-product-color"
                                                                                    aria-invalid="false"
                                                                                    id="changeColor-<?= $product->get_slug(); ?>-all"
                                                                                    type="checkbox"
-                                                                                   data-name="addon-<?php echo sanitize_title(@$colorAddon["field_name"]); ?>"/>
+                                                                                   data-name="addon-<?php echo sanitize_title($colorAddon["field_name"] ?? ''); ?>"/>
                                                                             <label class="sel-white"
                                                                                    for="changeColor-<?= $product->get_slug(); ?>-all"
-                                                                                   data-val="<?php echo sanitize_title(@$colorAddon["options"][1]["label"]) . (@$colorAddon["display"] == "select" ? '-2' : ""); ?>"><?php echo _e(($colorAddon["options"][1]["label"] == "Zwart" ? "Black" : "White"), "ajaxsystems"); ?></label>
+                                                                                   data-val="<?php echo sanitize_title($colorAddon["options"][1]["label"] ?? '') . (($colorAddon["display"] ?? '') == "select" ? '-2' : ""); ?>"><?php echo _e((($colorAddon["options"][1]["label"] ?? '') == "Zwart" ? "Black" : "White"), "ajaxsystems"); ?></label>
                                                                         <?php } ?>
                                                                     </span>
                                                                     <?php

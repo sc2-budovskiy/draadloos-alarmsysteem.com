@@ -514,7 +514,7 @@ function set_price_for_feed( $post_id ) {
 	
 	if($_POST) {
 		//gtin
-		if(!@$_POST["_gtin"]) {
+		if(!($_POST["_gtin"] ?? null)) {
 			$base = "8057457612937";
 			$idLength = mb_strlen(strval($post_id), "UTF-8");
 			$newVal = mb_substr($base, 0, -$idLength, "UTF-8") . $post_id;
@@ -524,14 +524,14 @@ function set_price_for_feed( $post_id ) {
 		//price for feed
 		$price = 0;
 		$rate = 1;
-		if(@$_POST["_tax_status"] == "taxable" && isset($_POST["_tax_class"]))
+		if(($_POST["_tax_status"] ?? '') == "taxable" && isset($_POST["_tax_class"]))
 		{
 			$ratesArray = WC_Tax::get_rates($_POST["_tax_class"]);
 			if(!empty($ratesArray))
 			{
 				$rates = reset($ratesArray);
 			}
-			if(@$rates["rate"] && $rates["rate"] > 0)
+			if(($rates["rate"] ?? 0) && $rates["rate"] > 0)
 			{
 				$rate = 1 + floatval($rates["rate"]) / 100;
 			}
@@ -566,10 +566,10 @@ function action_woocommerce_load_shipping_methods() {
 	    if ( ! session_id() ) {
 		    session_start();
 	    }
-	    if(@WC()->session) {
+	    if(WC()->session ?? null) {
 		    WC()->session->__unset( 'delivery_labels' );
 	    }
-        elseif(@$_SESSION["delivery_labels"]) {
+        elseif($_SESSION["delivery_labels"] ?? null) {
 		    unset($_SESSION["delivery_labels"]);
 	    }
     }
@@ -580,14 +580,14 @@ function change_deilvery_label( $label, $method ) {
 	$label = $method->get_label();
 	if ( 'free_shipping' === $method->method_id && $method->id != $noDateShippingId && WC()->customer->get_shipping_country() == "NL")
 	{
-		$postData = @$_REQUEST["post_data"];
+		$postData = $_REQUEST["post_data"] ?? '';
 		parse_str($postData, $data);
-		$date = get_shipping_method_delivery_date($method->id, (@$data["h_deliverydate"] ? strtotime($data["h_deliverydate"]) : null));
+		$date = get_shipping_method_delivery_date($method->id, (($data["h_deliverydate"] ?? null) ? strtotime($data["h_deliverydate"]) : null));
 		$days = array('Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag');
 		$dayOfWeek = date('w', strtotime($date));
 		$label = $days[$dayOfWeek] . (strpos($label, "22:00") !== false ? "avond" : "") . " " . $label;
-		$deliveryLabels = @WC()->session->get('delivery_labels') ? WC()->session->get('delivery_labels') : array();
-		if(@$deliveryLabels[$method->id]) {
+		$deliveryLabels = WC()->session->get('delivery_labels') ?? array();
+		if($deliveryLabels[$method->id] ?? null) {
 			unset($deliveryLabels[$method->id]);
 		}
 		if(in_array($label, $deliveryLabels))
@@ -601,7 +601,7 @@ function change_deilvery_label( $label, $method ) {
 		$deliveryLabels[$method->id] = $label;
 		WC()->session->set('delivery_labels', $deliveryLabels);
 		if($method->id == WC()->session->get( 'chosen_shipping_methods' )[0]) {
-			WC()->session->set( 'custom_deliverydate', @$data["h_deliverydate"] );
+			WC()->session->set( 'custom_deliverydate', $data["h_deliverydate"] ?? null );
 			WC()->session->set( 'user_deliverydate', date("j-n-Y", strtotime($date)) );
 		}
 	}
@@ -632,15 +632,16 @@ function my_sort_shipping_methods( $rates, $package ) {
 	if ( empty( $rates ) ) return;
 	if ( ! is_array( $rates ) ) return;
 
-	if(@WC()->session->get('delivery_dates')) {
+	if(WC()->session && WC()->session->get('delivery_dates')) {
 		uasort( $rates, function ( $a, $b ) {
 			if ( $a->method_id == "service_point_shipping_method" ) {
 				return 1;
 			} elseif ( $b->method_id == "service_point_shipping_method" ) {
 				return - 1;
 			}
-			$date1 = @WC()->session->get( 'delivery_dates' )[ $a->id ];
-			$date2 = @WC()->session->get( 'delivery_dates' )[ $b->id ];
+			$delivery_dates = WC()->session->get( 'delivery_dates' ) ?? [];
+			$date1 = $delivery_dates[ $a->id ] ?? null;
+			$date2 = $delivery_dates[ $b->id ] ?? null;
 			if ( ! $date1 || ! $date2 ) {
 				return 0;
 			}
@@ -670,16 +671,16 @@ function get_shipping_method_delivery_date($methodId, $curDate=null, $getNextDay
 	$ddSettings[0] = array();
 	$ddSettings[0]["cat_slug"] = array();
 	$ddSettings[0]["shipping_ids"] = array($eveningDeliveryId, $nextDayEveningDeliveryId);
-	$ddSettings[0]["same_day_cut_off"] = @$options[0]["same_day_cut_off"] >= 0 ? intval($options[0]["same_day_cut_off"]) : 11;
-	$ddSettings[0]["next_day_cut_off"] = @$options[0]["next_day_cut_off"] >= 0 ? intval($options[0]["next_day_cut_off"]) : 24;
+	$ddSettings[0]["same_day_cut_off"] = ($options[0]["same_day_cut_off"] ?? -1) >= 0 ? intval($options[0]["same_day_cut_off"]) : 11;
+	$ddSettings[0]["next_day_cut_off"] = ($options[0]["next_day_cut_off"] ?? -1) >= 0 ? intval($options[0]["next_day_cut_off"]) : 24;
 	$ddSettings[0]["weekdays"] = array(1 => 1, 2 => 2, 3 => 3, 4 => 4, 5 => 5);
 	$ddSettings[0]["order_weekdays"] = array(1 => 1, 2 => 2, 3 => 3, 4 => 4, 5 => 5, 6 => 6);
 	//
 	$ddSettings[1] = array();
 	$ddSettings[1]["cat_slug"] = array();
 	$ddSettings[1]["shipping_ids"] = array($nextDayDeliveryId);
-	$ddSettings[1]["same_day_cut_off"] = @$options[1]["same_day_cut_off"] >= 0 ? intval($options[1]["same_day_cut_off"]) : 0;
-	$ddSettings[1]["next_day_cut_off"] = @$options[1]["next_day_cut_off"] >= 0 ? intval($options[1]["next_day_cut_off"]) : 11;
+	$ddSettings[1]["same_day_cut_off"] = ($options[1]["same_day_cut_off"] ?? -1) >= 0 ? intval($options[1]["same_day_cut_off"]) : 0;
+	$ddSettings[1]["next_day_cut_off"] = ($options[1]["next_day_cut_off"] ?? -1) >= 0 ? intval($options[1]["next_day_cut_off"]) : 11;
 	$ddSettings[1]["weekdays"] = array(1 => 1, 2 => 2, 3 => 3, 4 => 4, 5 => 5, 6 => 6);
 	$ddSettings[1]["order_weekdays"] = array(1 => 1, 2 => 2, 3 => 3, 4 => 4, 5 => 5, 6 => 6);
 	
@@ -839,7 +840,7 @@ function getClosestWeekDay($w, $weekdays)
 
 add_filter( 'woocommerce_checkout_create_order', 'change_delivery_date', 10, 1 );
 function change_delivery_date($order) {
-	$newDate = @$_POST['user_deliverydate'] ? sanitize_text_field( $_POST['user_deliverydate'] ) : sanitize_text_field( @WC()->session->get( 'user_deliverydate' ) );
+	$newDate = ($_POST['user_deliverydate'] ?? null) ? sanitize_text_field( $_POST['user_deliverydate'] ) : sanitize_text_field( WC()->session->get( 'user_deliverydate' ) ?? '' );
 	if($newDate) {
 		$_POST["h_deliverydate"] = $newDate;
 		
@@ -955,7 +956,7 @@ add_filter( 'wpseo_metadesc', 'remove_yoast_meta_description_untranslated' );
 function mysite_woocommerce_order_delivery( $order_id = null ) {
 	if(!$order_id)
 	{
-		$order_id = intval(@$_GET["order_id"]);
+		$order_id = intval($_GET["order_id"] ?? 0);
 	}
 	if(isset($_GET["delivery_export"]) && $order_id > 0 && current_user_can("administrator")) {
 		$order = wc_get_order( $order_id );
@@ -978,7 +979,7 @@ function mysite_woocommerce_order_delivery( $order_id = null ) {
 		curl_close($ch);
 		$res = json_decode($response, true);
 		//print_r($res);
-		$deliveryId = intval(@$res["inserted_id"]);
+		$deliveryId = intval($res["inserted_id"] ?? 0);
 		if($deliveryId > 0) {
 			$addressField = $order_data['shipping']['address_1'];
 			if(trim($order_data['shipping']['address_2']))

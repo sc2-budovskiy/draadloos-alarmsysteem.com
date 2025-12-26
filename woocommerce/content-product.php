@@ -34,23 +34,23 @@ $even = $woocommerce_loop['loop'] % 2 == 0;
         <div class="item">
             <div class="componentSlider text-center">
                 <?php if($even) { ?>
-					<?php if(@$wSlides[0]["img"]) { ?>
+					<?php if(($wSlides[0]["img"] ?? null)) { ?>
 						<div class="itemComponent">
 							<img src="<?php echo $wSlides[0]["img"]; ?>" alt="" />
 						</div>
 					<?php } ?>
-					<?php if(@$bSlides[0]["img"]) { ?>
+					<?php if(($bSlides[0]["img"] ?? null)) { ?>
 						<div class="itemComponent">
 							<img src="<?php echo $bSlides[0]["img"]; ?>" alt="" />
 						</div>
 					<?php } ?>
 				<?php } else { ?>
-					<?php if(@$bSlides[0]["img"]) { ?>
+					<?php if(($bSlides[0]["img"] ?? null)) { ?>
 						<div class="itemComponent">
 							<img src="<?php echo $bSlides[0]["img"]; ?>" alt="" />
 						</div>
 					<?php } ?>
-					<?php if(@$wSlides[0]["img"]) { ?>
+					<?php if(($wSlides[0]["img"] ?? null)) { ?>
 						<div class="itemComponent">
 							<img src="<?php echo $wSlides[0]["img"]; ?>" alt="" />
 						</div>
@@ -71,23 +71,23 @@ $even = $woocommerce_loop['loop'] % 2 == 0;
 			<div class="sliderWrapper">
 				<div class="componentSlider text-center">
 					<?php if($even) { ?>
-						<?php if(@$wSlides[0]["img"]) { ?>
+						<?php if(($wSlides[0]["img"] ?? null)) { ?>
 							<div class="itemComponent">
 								<img src="<?php echo $wSlides[0]["img"]; ?>" alt="" />
 							</div>
 						<?php } ?>
-						<?php if(@$bSlides[0]["img"]) { ?>
+						<?php if(($bSlides[0]["img"] ?? null)) { ?>
 							<div class="itemComponent">
 								<img src="<?php echo $bSlides[0]["img"]; ?>" alt="" />
 							</div>
 						<?php } ?>
 					<?php } else { ?>
-						<?php if(@$bSlides[0]["img"]) { ?>
+						<?php if(($bSlides[0]["img"] ?? null)) { ?>
 							<div class="itemComponent">
 								<img src="<?php echo $bSlides[0]["img"]; ?>" alt="" />
 							</div>
 						<?php } ?>
-						<?php if(@$wSlides[0]["img"]) { ?>
+						<?php if(($wSlides[0]["img"] ?? null)) { ?>
 							<div class="itemComponent">
 								<img src="<?php echo $wSlides[0]["img"]; ?>" alt="" />
 							</div>

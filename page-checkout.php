@@ -54,7 +54,7 @@ Template Name: Checkout Page
 							{
 								$slides = carbon_get_post_meta(get_the_ID(), 'slider_white', 'complex');
 							}
-							$img = @$slides[0]["img"];
+							$img = $slides[0]["img"] ?? '';
 							?>
 							<div class="item">
 								<div class="imgWrapper">

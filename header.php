@@ -34,7 +34,7 @@
 						<?php
 						$phone = carbon_get_theme_option( 'phone' );
 						$phones = explode("\r\n", $phone);
-						$ph = @$phones[0];
+						$ph = $phones[0] ?? '';
 						if(trim($ph)) {
 							$ph = str_replace("Tel. nr. ", "", $ph);
 							?>
