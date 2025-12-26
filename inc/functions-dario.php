@@ -692,8 +692,8 @@ function mr_section_shop_loop() {
 					$product = new WC_Product( get_the_ID() );
 					$id = $product->get_id();
 
-					$bs = carbon_get_post_meta( $id , 'slider_black' , 'complex');
-					$ws = carbon_get_post_meta( $id , 'slider_white', 'complex');
+					$bs = carbon_get_post_meta( $id , 'slider_black' );
+					$ws = carbon_get_post_meta( $id , 'slider_white');
 
 					$bs1 = isset( $bs[0]['img'] ) ? $bs[0]['img'] : '';
 					$bs2 = isset( $bs[1]['img'] ) ? $bs[1]['img'] : '';

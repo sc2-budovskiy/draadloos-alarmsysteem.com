@@ -4,8 +4,8 @@ use Carbon_Fields\Field;
 
 /*Home page*/
 Container::make('post_meta', __('Content', 'mmpris-admin'))
-    ->show_on_post_type(array('page'))
-    ->show_on_template('page-main.php')
+    ->where('post_type', '=', 'page')
+    ->where('post_template', '=', 'page-main.php')
     ->add_fields(array(
         Field::make('complex', 'slider_top', __('Top Slider', 'mmpris-admin'))
             ->setup_labels(array('plural_name' => __('slides', 'mmpris-admin'), 'singular_name' => __('slide', 'mmpris-admin')))
@@ -75,7 +75,7 @@ Container::make('post_meta', __('Content', 'mmpris-admin'))
     ));
 	
 Container::make('post_meta', __('Content', 'mmpris-admin'))
-    ->show_on_post_type(array('product'))
+    ->where('post_type', '=', 'product')
     ->add_fields(array(
         Field::make('complex', 'slider_black', __('Black Color Slider', 'mmpris-admin'))
 			->setup_labels(array('plural_name' => __('slides', 'mmpris-admin'), 'singular_name' => __('slide', 'mmpris-admin')))
@@ -93,7 +93,7 @@ Container::make('post_meta', __('Content', 'mmpris-admin'))
 			->setup_labels(array('plural_name' => __('specs', 'mmpris-admin'), 'singular_name' => __('spec', 'mmpris-admin')))
 			->add_fields(array(
                 Field::make('text', 'label', __('Label', 'mmpris-admin'))->set_required(1),
-				Field::make('text', 'value', __('Value', 'mmpris-admin')),
+				Field::make('text', 'spec_value', __('Value', 'mmpris-admin')),
             )),
 		Field::make('complex', 'components', __('Components', 'mmpris-admin'))
 			->setup_labels(array('plural_name' => __('components', 'mmpris-admin'), 'singular_name' => __('component', 'mmpris-admin')))
@@ -113,8 +113,8 @@ Container::make('post_meta', __('Content', 'mmpris-admin'))
 
 /*Installation page*/
 Container::make('post_meta', __('Content', 'mmpris-admin'))
-    ->show_on_post_type(array('page'))
-    ->show_on_template('page-install.php')
+    ->where('post_type', '=', 'page')
+    ->where('post_template', '=', 'page-install.php')
     ->add_fields(array(
         Field::make('text', 'installation_title', __('Title at the top', 'mmpris-admin')),
         Field::make('image', 'installation_image_top', __('Image at the top', 'mmpris-admin')),

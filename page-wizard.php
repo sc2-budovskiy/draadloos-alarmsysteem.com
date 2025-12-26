@@ -155,8 +155,8 @@ $plattegronds = get_posts($args);
                                                         <div class="item-wrapper <?= $plattegrond->post_name ?>"  data-value="<?= $plattegrond->post_name ?>">
                                                             <div class="item" data-id="<?= $product->get_id() ?>">
 																<div class="w-product-info" data-title="<?= $product->get_short_description(); ?>"></div>
-                                                                <?php $bSlides = carbon_get_post_meta($product->get_id(), 'slider_black', 'complex'); ?>
-                                                                <?php $wSlides = carbon_get_post_meta($product->get_id(), 'slider_white', 'complex'); ?>
+                                                                <?php $bSlides = carbon_get_post_meta($product->get_id(), 'slider_black'); ?>
+                                                                <?php $wSlides = carbon_get_post_meta($product->get_id(), 'slider_white'); ?>
                                                                 <?php if (!empty($bSlides)) : ?>
                                                                     <?php foreach ($bSlides as $key_slide => $item) :
                                                                         if (($item["img"] ?? null) && $key_slide === key($bSlides)) : ?>
@@ -250,8 +250,8 @@ $plattegronds = get_posts($args);
                                                     <div class="item-wrapper all"  data-value="all">
                                                         <div class="item" data-id="<?= $product->get_id() ?>">
 															<div class="w-product-info" data-title="<?= $product->get_short_description(); ?>"></div>
-                                                            <?php $bSlides = carbon_get_post_meta($product->get_id(), 'slider_black', 'complex'); ?>
-                                                            <?php $wSlides = carbon_get_post_meta($product->get_id(), 'slider_white', 'complex'); ?>
+                                                            <?php $bSlides = carbon_get_post_meta($product->get_id(), 'slider_black'); ?>
+                                                            <?php $wSlides = carbon_get_post_meta($product->get_id(), 'slider_white'); ?>
                                                             <?php if (!empty($bSlides)) : ?>
                                                                 <?php foreach ($bSlides as $key_slide => $item) :
                                                                     if (($item["img"] ?? null) && $key_slide === key($bSlides)) : ?>

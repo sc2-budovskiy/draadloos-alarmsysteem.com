@@ -47,12 +47,12 @@ Template Name: Checkout Page
 							$even = ($i % 2 == 0);
 							if($even)
 							{
-								$slides = carbon_get_post_meta(get_the_ID(), 'slider_black', 'complex');
+								$slides = carbon_get_post_meta(get_the_ID(), 'slider_black');
 							
 							}
 							else
 							{
-								$slides = carbon_get_post_meta(get_the_ID(), 'slider_white', 'complex');
+								$slides = carbon_get_post_meta(get_the_ID(), 'slider_white');
 							}
 							$img = $slides[0]["img"] ?? '';
 							?>

@@ -132,7 +132,7 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
                                                     {
                                                         $color = "white";
                                                     }
-                                                    $slides = carbon_get_post_meta($product_id, 'slider_' . $color, 'complex');
+                                                    $slides = carbon_get_post_meta($product_id, 'slider_' . $color);
                                                     if($slides)
                                                     {
                                                         $img = $slides[0]["img"] ?? '';

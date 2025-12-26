@@ -25,8 +25,8 @@ if ( empty( $product ) || ! $product->is_visible() ) {
 }
 global $woocommerce_loop;
 
-$bSlides = carbon_get_post_meta(get_the_ID(), 'slider_black', 'complex');
-$wSlides = carbon_get_post_meta(get_the_ID(), 'slider_white', 'complex');
+$bSlides = carbon_get_post_meta(get_the_ID(), 'slider_black');
+$wSlides = carbon_get_post_meta(get_the_ID(), 'slider_white');
 $even = $woocommerce_loop['loop'] % 2 == 0;
 ?>
 <?php if(is_front_page()) { ?>

@@ -11,7 +11,7 @@ Template Name: Home Page (Pattern1)
             <div class="parallelogram"></div>
             <div class="row headerSlider">
                 <?php
-				$banners = carbon_get_post_meta( get_the_ID(), 'slider_top', 'complex' );
+				$banners = carbon_get_post_meta( get_the_ID(), 'slider_top');
 				if(!empty($banners)) {
 					foreach($banners as $banner) {
 					?>
@@ -47,7 +47,7 @@ Template Name: Home Page (Pattern1)
         <div class="container">
             <div class="row">
 				<?php
-				$infoItems = carbon_get_post_meta( get_the_ID(), 'slider_addon', 'complex' );
+				$infoItems = carbon_get_post_meta( get_the_ID(), 'slider_addon');
 				if(!empty($infoItems)) {
 					foreach($infoItems as $item) {
 					?>
@@ -83,7 +83,7 @@ Template Name: Home Page (Pattern1)
         <div class="container section2SliderWrapper">
 
             <?php
-            $bSlides = carbon_get_post_meta( get_the_ID(), 'slider_black', 'complex' );
+            $bSlides = carbon_get_post_meta( get_the_ID(), 'slider_black');
             if(!empty($bSlides)) { ?>
                 <div class="row section2Slider black show">
                     <?php foreach($bSlides as $slide) {
@@ -96,7 +96,7 @@ Template Name: Home Page (Pattern1)
             <?php } ?>
 
             <?php
-            $wSlides = carbon_get_post_meta( get_the_ID(), 'slider_white', 'complex' );
+            $wSlides = carbon_get_post_meta( get_the_ID(), 'slider_white');
             if(!empty($wSlides)) { ?>
                 <div class="row section2Slider white <?= (empty($bSlides)) ? 'show' : '' ; ?>">
                     <?php foreach($wSlides as $slide) { ?>
@@ -128,7 +128,7 @@ Template Name: Home Page (Pattern1)
                         <?php
 						$delay = 0;
 						$dStep = 0.15;
-						$advantages = carbon_get_post_meta(get_the_ID(), 'advantages', 'complex');
+						$advantages = carbon_get_post_meta(get_the_ID(), 'advantages');
 						if(!empty($advantages)) {
 							foreach($advantages as $item) {
 							?>
@@ -154,7 +154,7 @@ Template Name: Home Page (Pattern1)
                     <img class="wow fadeInUp" src="<?= get_template_directory_uri(); ?>/img/mainPage/section3imgMd.png" alt="section3img">
                     <div class="heading1"><?php _e("JEWELLERY TECHNOLOGY", "ajaxsystems"); ?></div>
                     <?php
-					$jewellerInfo = carbon_get_post_meta(get_the_ID(), 'jeweller_info', 'complex');
+					$jewellerInfo = carbon_get_post_meta(get_the_ID(), 'jeweller_info');
 					if(!empty($jewellerInfo)) {
 						?>
 						<ul>
@@ -210,7 +210,7 @@ Template Name: Home Page (Pattern1)
             </div>
             <div class="row section5SliderWrapper wow fadeInUp">
                 <?php
-				$slides = carbon_get_post_meta(get_the_ID(), 'slider_design', 'complex');
+				$slides = carbon_get_post_meta(get_the_ID(), 'slider_design');
 				if(!empty($slides)) {
 				?>
 					<div class="section5Slider">
@@ -239,7 +239,7 @@ Template Name: Home Page (Pattern1)
 				<?php
 				$delay = 0;
 				$dStep = 0.3;
-				$items = carbon_get_post_meta(get_the_ID(), 'other_advantages', 'complex');
+				$items = carbon_get_post_meta(get_the_ID(), 'other_advantages');
 				if(!empty($items)) {
 					foreach($items as $item) {
 						?>
@@ -348,7 +348,7 @@ Template Name: Home Page (Pattern1)
             </div>
             <div class="row section9Slider wow fadeInUp">
                 <?php
-				$awards = carbon_get_post_meta(get_the_ID(), 'awards_slider', 'complex');
+				$awards = carbon_get_post_meta(get_the_ID(), 'awards_slider');
 				if(!empty($awards)) {
 					foreach($awards as $item) {
 					?>

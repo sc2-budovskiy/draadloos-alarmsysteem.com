@@ -58,7 +58,7 @@ do_action( 'woocommerce_before_mini_cart' ); ?>
 									{
 										$color = "white";
 									}
-									$slides = carbon_get_post_meta($product_id, 'slider_' . $color, 'complex');
+									$slides = carbon_get_post_meta($product_id, 'slider_' . $color);
 									if($slides)
 									{
 										$img = $slides[0]["img"] ?? '';

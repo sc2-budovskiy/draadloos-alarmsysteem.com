@@ -120,7 +120,7 @@ foreach($addons as $ind => $addon)
 					}
 				}
 				if($prevPost && ($prevPost->ID ?? null)) {
-					$prevSlides = carbon_get_post_meta($prevPost->ID, 'slider_white', 'complex');
+					$prevSlides = carbon_get_post_meta($prevPost->ID, 'slider_white');
 					$imagePrev = $prevSlides[0]["img"] ?? '';
 					?>
 					<div class="product-arrow-wrapper product-prev-wrapper">
@@ -161,7 +161,7 @@ foreach($addons as $ind => $addon)
 					}
 				}
 				if($nextPost && ($nextPost->ID ?? null)) {
-					$nextSlides = carbon_get_post_meta($nextPost->ID, 'slider_black', 'complex');
+					$nextSlides = carbon_get_post_meta($nextPost->ID, 'slider_black');
 					$imageNext = $nextSlides[0]["img"] ?? '';
 					?>
 					<div class="product-arrow-wrapper product-next-wrapper">
@@ -176,7 +176,7 @@ foreach($addons as $ind => $addon)
                 <div class="col-lg-12 title d-md-none"><?php echo $product->get_name(); ?></div>
                 <div class="productSlider1Wrapper col-lg-3 col-md-6 col-sm-6 offset-lg-2 col-10 offset-md-3 offset-sm-3 offset-1 imgWrapper">
                     <?php
-                    $bSlides = carbon_get_post_meta(get_the_ID(), 'slider_black', 'complex');
+                    $bSlides = carbon_get_post_meta(get_the_ID(), 'slider_black');
                     if(!empty($bSlides)) { ?>
                         <div class="productSlider1 black show">
                             <?php foreach($bSlides as $item) {
@@ -189,7 +189,7 @@ foreach($addons as $ind => $addon)
                         </div>
                     <?php } ?>
                     <?php
-                    $wSlides = carbon_get_post_meta(get_the_ID(), 'slider_white', 'complex');
+                    $wSlides = carbon_get_post_meta(get_the_ID(), 'slider_white');
                     if(!empty($wSlides)) { ?>
                         <div class="productSlider1 white <?= (empty($bSlides)) ? 'show' : '' ; ?>">
                             <?php foreach($wSlides as $item) {
@@ -361,7 +361,7 @@ foreach($addons as $ind => $addon)
         <div class="container">
             <div class="row">
 				<?php
-				$specs = carbon_get_post_meta(get_the_ID(), 'tech_specs', 'complex');
+				$specs = carbon_get_post_meta(get_the_ID(), 'tech_specs');
 				if($specs) {
 				?>
 					<div class="col-lg-8">
@@ -372,7 +372,7 @@ foreach($addons as $ind => $addon)
 								<?php foreach($specs as $spec) { ?>
 									<tr>
 										<td scope="row"><?php echo $spec["label"]; ?>:</td>
-										<td><?php echo $spec["value"]; ?></td>
+										<td><?php echo $spec["spec_value"]; ?></td>
 									</tr>
 								<?php } ?>
 								</tbody>
@@ -383,7 +383,7 @@ foreach($addons as $ind => $addon)
 				}
 				?>
 				<?php
-				$components = carbon_get_post_meta(get_the_ID(), 'components', 'complex');
+				$components = carbon_get_post_meta(get_the_ID(), 'components');
 				if($components) {
 				?>
 					<div class="col-lg-4 componentsWrapper">
@@ -449,18 +449,18 @@ if($loop->have_posts()) {
 								<?php
 								if($i % 2 == 0)
 								{
-								    if (carbon_get_post_meta(get_the_ID(), 'slider_black', 'complex')) {
-                                        $slides = carbon_get_post_meta(get_the_ID(), 'slider_black', 'complex');
+								    if (carbon_get_post_meta(get_the_ID(), 'slider_black')) {
+                                        $slides = carbon_get_post_meta(get_the_ID(), 'slider_black');
                                     } else {
-                                        $slides = carbon_get_post_meta(get_the_ID(), 'slider_white', 'complex');
+                                        $slides = carbon_get_post_meta(get_the_ID(), 'slider_white');
                                     }
 								}
 								else
 								{
-                                    if (carbon_get_post_meta(get_the_ID(), 'slider_white', 'complex')) {
-                                        $slides = carbon_get_post_meta(get_the_ID(), 'slider_white', 'complex');
+                                    if (carbon_get_post_meta(get_the_ID(), 'slider_white')) {
+                                        $slides = carbon_get_post_meta(get_the_ID(), 'slider_white');
                                     } else {
-                                        $slides = carbon_get_post_meta(get_the_ID(), 'slider_black', 'complex');
+                                        $slides = carbon_get_post_meta(get_the_ID(), 'slider_black');
                                     }
 								}
 								$image = $slides[0]["img"] ?? '';

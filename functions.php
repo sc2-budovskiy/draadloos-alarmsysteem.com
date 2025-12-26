@@ -425,7 +425,7 @@ remove_action('wp_print_styles', 'print_emoji_styles');
 //Поля постов
 //require_once('inc/post-types.php');
 // поля страницы и записей - загружаем через хук Carbon Fields
-add_action('carbon_register_fields', function() {
+add_action('carbon_fields_register_fields', function() {
     require_once('inc/pages-fields.php');
     // поля страницы настроек
     require_once('inc/settings-fields.php');
@@ -1179,3 +1179,54 @@ function mr_temp_css() {
 	echo $css;
 }
 
+
+/**
+ * Fix missing featured image nonce caused by Carbon Fields plugin
+ *
+ * Carbon Fields calls wp_enqueue_media() without the post argument,
+ * which can cause wp.media.view.settings.post.nonce to be undefined.
+ * This fix ensures the nonce is always available for the featured image AJAX call.
+ *
+ * @see wp-includes/js/media-editor.js - wp.media.featuredImage.set()
+ * @see wp-admin/includes/ajax-actions.php - wp_ajax_get_post_thumbnail_html()
+ */
+add_action('admin_footer-post.php', 'fix_featured_image_nonce');
+add_action('admin_footer-post-new.php', 'fix_featured_image_nonce');
+function fix_featured_image_nonce() {
+      global $post;
+      if (!$post) return;
+      ?>
+      <script>
+      (function($) {
+          // Fix 1: Ensure nonce is set (Carbon Fields removes it)
+          if (typeof wp !== 'undefined' && wp.media && wp.media.view && wp.media.view.settings && wp.media.view.settings.post) {
+              if (!wp.media.view.settings.post.nonce) {
+                  wp.media.view.settings.post.nonce = '<?php echo wp_create_nonce('update-post_' . $post->ID); ?>';
+              }
+          }
+
+          // Fix 2: Ensure featured image selection is properly handled
+          $(document).on('click', '.media-modal .media-button-select', function() {
+              var $modal = $(this).closest('.media-modal');
+              var title = $modal.find('.media-frame-title h1').text();
+
+              // Only handle Featured Image modal
+              if (title === 'Featured image' || title === 'Uitgelichte afbeelding') {
+                  setTimeout(function() {
+                      var frame = wp.media.featuredImage.frame();
+                      if (frame && frame.state()) {
+                          var selection = frame.state().get('selection');
+                          if (selection && selection.length) {
+                              var attachment = selection.first();
+                              if (attachment && attachment.id) {
+                                  wp.media.featuredImage.set(attachment.id);
+                              }
+                          }
+                      }
+                  }, 100);
+              }
+          });
+      })(jQuery);
+      </script>
+      <?php
+  }
