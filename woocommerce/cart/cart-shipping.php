@@ -95,17 +95,9 @@ $calculator_text          = '';
 					}
 					?>
 				</p>
-		<?php endif;
-		?>
-			
-		<?/*php elseif ( 1 === count( $available_methods ) ) :  ?>
-		<?php
-		$method = current( $available_methods );
-		printf( '%3$s <input type="hidden" name="shipping_method[%1$d]" data-index="%1$d" id="shipping_method_%1$d" value="%2$s" class="shipping_method" />', $index, esc_attr( $method->id ), wc_cart_totals_shipping_method_label( $method ) );
-		do_action( 'woocommerce_after_shipping_rate', $method, $index );
-		*/?>
-	<?php
-	elseif ( ! $has_calculated_shipping || ! $formatted_destination ) :
+		<?php endif; ?>
+
+	<?php elseif ( ! $has_calculated_shipping || ! $formatted_destination ) :
 		if ( is_cart() && 'no' === get_option( 'woocommerce_enable_shipping_calc' ) ) {
 			echo wp_kses_post( apply_filters( 'woocommerce_shipping_not_enabled_on_cart_html', __( 'Shipping costs are calculated during checkout.', 'woocommerce' ) ) );
 		} else {
