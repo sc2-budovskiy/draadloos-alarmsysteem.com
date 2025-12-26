@@ -937,7 +937,7 @@ function remove_coupons() {
 }
 
 function remove_yoast_meta_title_untranslated ( $myfilter ) {
-	$curLang = pll_current_language("slug");
+	$curLang = function_exists("pll_current_language") ? pll_current_language("slug") : "nl";
     if (is_product() && $curLang != "nl" ) {
         return get_the_title() . " — " . get_bloginfo("name");
     }
@@ -945,7 +945,7 @@ function remove_yoast_meta_title_untranslated ( $myfilter ) {
 }
 add_filter( 'wpseo_title', 'remove_yoast_meta_title_untranslated' );
 function remove_yoast_meta_description_untranslated ( $myfilter ) {
-	$curLang = pll_current_language("slug");
+	$curLang = function_exists("pll_current_language") ? pll_current_language("slug") : "nl";
     if (is_product() && $curLang != "nl" ) {
         return strip_tags(get_the_excerpt());
     }
