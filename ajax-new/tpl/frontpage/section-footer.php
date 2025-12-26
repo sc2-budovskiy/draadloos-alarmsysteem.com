@@ -166,7 +166,7 @@ function mr_section_footer( &$arr ) {
 								<h2 class="' . $menu_title_class . ' mt-4 mt-sm-0">MR-Beveiliging Support</h2>';
 
 								$bottom_menu_2 = wp_nav_menu( array(
-									'menu' => $menu_name,
+									'menu' => 'bottomMenu NL',
 									'depth' => 1,
 									'container' => false,
 									'menu_class' => $menu_class,

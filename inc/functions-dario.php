@@ -394,7 +394,7 @@ function __mr_main_menu() {
 
 function mr_bottom_menu() {
 	$menu = wp_nav_menu( array(
-		'menu' => 'bottomMenu',
+		'menu' => 'bottomMenu NL',
 		'depth' => 1,
 		'container' => false,
 		'menu_class' => 'menu-wrapper',

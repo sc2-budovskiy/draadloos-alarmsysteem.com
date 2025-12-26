@@ -22,7 +22,7 @@
                 <div class="linksListWrapper">
                     <div class="title"><?php _e("Link", "ajaxsystems"); ?></div>
                     <?php wp_nav_menu(array(
-                        'menu' => 'bottomMenu',
+                        'menu' => 'bottomMenu NL',
                         'depth' => 1,
                         'container' => false,
                         'menu_class' => 'linksList',
@@ -65,7 +65,7 @@
                 <div class="linksListWrapper">
                     <div class="title"><?php _e("Link", "ajaxsystems"); ?></div>
                     <?php wp_nav_menu(array(
-                        'menu' => 'bottomMenu',
+                        'menu' => 'bottomMenu NL',
                         'depth' => 1,
                         'container' => false,
                         'menu_class' => 'linksList',
