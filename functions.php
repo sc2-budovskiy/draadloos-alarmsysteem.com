@@ -424,10 +424,12 @@ remove_action('wp_print_styles', 'print_emoji_styles');
 
 //Поля постов
 //require_once('inc/post-types.php');
-// поля страницы и записей
-require_once('inc/pages-fields.php');
-// поля страницы настроек
-require_once('inc/settings-fields.php');
+// поля страницы и записей - загружаем через хук Carbon Fields
+add_action('carbon_register_fields', function() {
+    require_once('inc/pages-fields.php');
+    // поля страницы настроек
+    require_once('inc/settings-fields.php');
+});
 
 /*add_filter('wpcf7_form_elements', function($content) {
     $content = preg_replace('/<(span).*?class="\s*(?:.*\s)?wpcf7-form-control-wrap(?:\s[^"]+)?\s*"[^\>]*>(.*)<\/\1>/i', '\2', $content);
